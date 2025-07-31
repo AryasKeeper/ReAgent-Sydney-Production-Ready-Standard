@@ -1,0 +1,1278 @@
+{
+  "timestamp": "2025-07-30T11:55:12.378864",
+  "project_root": "/home/emergence-admin/Desktop/ReAgent",
+  "validation_summary": {
+    "total_variables": 16,
+    "present": 16,
+    "missing": 0,
+    "empty": 0,
+    "invalid": 0,
+    "critical_missing": 0
+  },
+  "validation_results": [
+    {
+      "variable": "POSTGRES_PASSWORD",
+      "status": "present",
+      "value_preview": "reag************word",
+      "source": "environment",
+      "required": true,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "POSTGRES_DB",
+      "status": "present",
+      "value_preview": "reagent",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "POSTGRES_USER",
+      "status": "present",
+      "value_preview": "reagent",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "REDIS_URL",
+      "status": "present",
+      "value_preview": "redis://redis:6379/0",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "REDIS_PASSWORD",
+      "status": "present",
+      "value_preview": "j8iC**************YUgQ",
+      "source": "env_file",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "WEAVIATE_URL",
+      "status": "present",
+      "value_preview": "http://weaviate:8080",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "WEAVIATE_API_KEY",
+      "status": "present",
+      "value_preview": "reag*******************************************XHdk",
+      "source": "env_file",
+      "required": false,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "OPENAI_API_KEY",
+      "status": "present",
+      "value_preview": "sk-1*******************************************cdef",
+      "source": "environment",
+      "required": true,
+      "message": "Valid OpenAI API key format"
+    },
+    {
+      "variable": "DOMAIN_API_KEY",
+      "status": "present",
+      "value_preview": "your****************here",
+      "source": "environment",
+      "required": false,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "REA_API_KEY",
+      "status": "present",
+      "value_preview": "your*************here",
+      "source": "environment",
+      "required": false,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "CORELOGIC_API_KEY",
+      "status": "present",
+      "value_preview": "your*******************here",
+      "source": "environment",
+      "required": false,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "NSW_LPI_API_KEY",
+      "status": "present",
+      "value_preview": "your*****************here",
+      "source": "environment",
+      "required": false,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "SECRET_KEY",
+      "status": "present",
+      "value_preview": "reag**************************************tion",
+      "source": "environment",
+      "required": true,
+      "message": "API key format appears valid"
+    },
+    {
+      "variable": "ENVIRONMENT",
+      "status": "present",
+      "value_preview": "development",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "DEBUG",
+      "status": "present",
+      "value_preview": "true",
+      "source": "environment",
+      "required": false,
+      "message": "Present and valid"
+    },
+    {
+      "variable": "LOG_LEVEL",
+      "status": "present",
+      "value_preview": "INFO",
+      "source": "env_file",
+      "required": false,
+      "message": "Present and valid"
+    }
+  ],
+  "docker_debug": {
+    "timestamp": "2025-07-30T11:55:08.123230",
+    "env_file_exists": true,
+    "env_file_vars": {
+      "POSTGRES_PASSWORD": "reagent_dev_password",
+      "POSTGRES_DB": "reagent",
+      "POSTGRES_USER": "reagent",
+      "REDIS_URL": "redis://redis:6379/0",
+      "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+      "WEAVIATE_URL": "http://weaviate:8080",
+      "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+      "OPENAI_API_KEY": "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",
+      "DOMAIN_API_KEY": "your-domain-api-key-here",
+      "REA_API_KEY": "your-rea-api-key-here",
+      "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+      "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+      "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+      "ENVIRONMENT": "development",
+      "DEBUG": "true",
+      "LOG_LEVEL": "INFO",
+      "GRAFANA_PASSWORD": "admin",
+      "SENTRY_DSN": "",
+      "ALLOWED_HOSTS": "localhost,127.0.0.1",
+      "CORS_ORIGINS": "http://localhost:3000",
+      "API_PORT": "8000"
+    },
+    "container_checks": {
+      "weaviate": {
+        "success": false,
+        "error": "Container 'weaviate' not running or accessible",
+        "stderr": "Error response from daemon: Container 26abfa44dea26c57197506807dd3cce88cfa5b593a386f0952d021364778c3f5 is restarting, wait until the container is running\n"
+      },
+      "api": {
+        "success": false,
+        "error": "Container 'api' not running or accessible",
+        "stderr": "service \"api\" is not running\n"
+      },
+      "postgres": {
+        "success": true,
+        "environment": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "HOSTNAME": "e286debb1235",
+          "POSTGRES_PASSWORD": "reagent_dev_password",
+          "TIMESCALEDB_TELEMETRY": "off",
+          "POSTGRES_SHARED_PRELOAD_LIBRARIES": "timescaledb",
+          "POSTGRES_MAX_CONNECTIONS": "200",
+          "POSTGRES_DB": "reagent",
+          "POSTGRES_USER": "reagent",
+          "GOSU_VERSION": "1.17",
+          "LANG": "en_US.utf8",
+          "PG_MAJOR": "15",
+          "PG_VERSION": "15.13",
+          "PG_SHA256": "4f62e133d22ea08a0401b0840920e26698644d01a80c34341fb732dd0a90ca5d",
+          "DOCKER_PG_LLVM_DEPS": "llvm15-dev \t\tclang15",
+          "PGDATA": "/var/lib/postgresql/data",
+          "HOME": "/root"
+        },
+        "container": "postgres"
+      },
+      "redis": {
+        "success": true,
+        "environment": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "HOSTNAME": "8a4290a311a6",
+          "GOSU_VERSION": "1.17",
+          "REDIS_VERSION": "7.4.5",
+          "REDIS_DOWNLOAD_URL": "http://download.redis.io/releases/redis-7.4.5.tar.gz",
+          "REDIS_DOWNLOAD_SHA": "00bb280528f5d7934bec8ab309b8125088c209131e10609cb1563b91365633bb",
+          "HOME": "/root"
+        },
+        "container": "redis"
+      }
+    },
+    "compose_config": {
+      "name": "reagent",
+      "networks": {
+        "default": {
+          "name": "reagent_default",
+          "ipam": {}
+        },
+        "reagent-dev": {
+          "name": "reagent-dev-network",
+          "driver": "bridge",
+          "driver_opts": {
+            "com.docker.network.bridge.name": "reagent-dev"
+          },
+          "ipam": {
+            "config": [
+              {
+                "subnet": "172.30.0.0/16"
+              }
+            ]
+          }
+        }
+      },
+      "services": {
+        "agents": {
+          "build": {
+            "context": "/home/emergence-admin/Desktop/ReAgent",
+            "dockerfile": "Dockerfile.agents"
+          },
+          "command": null,
+          "depends_on": {
+            "api": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "postgres": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "redis": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "weaviate": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          },
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 1.5,
+                "memory": "2147483648"
+              },
+              "reservations": {
+                "cpus": 0.3,
+                "memory": "536870912"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "CREWAI_MAX_WORKERS": "6",
+            "CREWAI_TASK_TIMEOUT": "600",
+            "DATABASE_URL": "postgresql+asyncpg://reagent:reagent_dev_password@postgres:5432/reagent",
+            "DEBUG": "true",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "production",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "sk-1234567890abcdef1234567890abcdef1234567890abcdef",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "python",
+              "-c",
+              "from reagent.agents.orchestrator import AgentOrchestrator; print('OK')"
+            ],
+            "timeout": "30s",
+            "interval": "1m0s",
+            "retries": 3,
+            "start_period": "1m30s"
+          },
+          "networks": {
+            "default": null
+          },
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/src",
+              "target": "/app/src",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/logs",
+              "target": "/app/logs",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "api": {
+          "build": {
+            "context": "/home/emergence-admin/Desktop/ReAgent",
+            "dockerfile": "Dockerfile.api"
+          },
+          "command": [
+            "uvicorn",
+            "src.reagent.api.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--workers",
+            "4"
+          ],
+          "depends_on": {
+            "postgres": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "redis": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "weaviate": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          },
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 1,
+                "memory": "1073741824"
+              },
+              "reservations": {
+                "cpus": 0.2,
+                "memory": "268435456"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DATABASE_URL": "postgresql+asyncpg://reagent:reagent_dev_password@postgres:5432/reagent",
+            "DEBUG": "false",
+            "DEV_MODE": "false",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "production",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "sk-1234567890abcdef1234567890abcdef1234567890abcdef",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "RELOAD": "false",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "curl",
+              "-f",
+              "http://localhost:8000/api/v1/health/"
+            ],
+            "timeout": "10s",
+            "interval": "30s",
+            "retries": 3,
+            "start_period": "1m0s"
+          },
+          "networks": {
+            "default": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 8000,
+              "published": "8000",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/src",
+              "target": "/app/src",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/logs",
+              "target": "/app/logs",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/data/ssl",
+              "target": "/app/ssl",
+              "read_only": true,
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "celery-beat": {
+          "build": {
+            "context": "/home/emergence-admin/Desktop/ReAgent",
+            "dockerfile": "Dockerfile.celery"
+          },
+          "command": [
+            "celery",
+            "-A",
+            "reagent.core.celery",
+            "beat",
+            "--loglevel=info"
+          ],
+          "depends_on": {
+            "celery-worker": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "postgres": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "redis": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          },
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 0.2,
+                "memory": "268435456"
+              },
+              "reservations": {
+                "cpus": 0.1,
+                "memory": "67108864"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CELERY_BROKER_URL": "redis://redis:6379/1",
+            "CELERY_RESULT_BACKEND": "redis://redis:6379/2",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DATABASE_URL": "postgresql+asyncpg://reagent:reagent_dev_password@postgres:5432/reagent",
+            "DEBUG": "true",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "production",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "sk-1234567890abcdef1234567890abcdef1234567890abcdef",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "python",
+              "-c",
+              "import os; os.path.exists('/app/celerybeat-schedule/celerybeat.pid') and print('OK') or exit(1)"
+            ],
+            "timeout": "10s",
+            "interval": "1m0s",
+            "retries": 2,
+            "start_period": "30s"
+          },
+          "networks": {
+            "default": null
+          },
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/src",
+              "target": "/app/src",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "volume",
+              "source": "celery_beat_schedule",
+              "target": "/app/celerybeat-schedule",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/logs",
+              "target": "/app/logs",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "celery-worker": {
+          "build": {
+            "context": "/home/emergence-admin/Desktop/ReAgent",
+            "dockerfile": "Dockerfile.celery"
+          },
+          "command": [
+            "celery",
+            "-A",
+            "src.reagent.core.celery",
+            "worker",
+            "--loglevel=info",
+            "--concurrency=4",
+            "--max-tasks-per-child=1000"
+          ],
+          "depends_on": {
+            "postgres": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "redis": {
+              "condition": "service_healthy",
+              "required": true
+            },
+            "weaviate": {
+              "condition": "service_healthy",
+              "required": true
+            }
+          },
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 0.8,
+                "memory": "1073741824"
+              },
+              "reservations": {
+                "cpus": 0.2,
+                "memory": "268435456"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CELERY_BROKER_URL": "redis://redis:6379/1",
+            "CELERY_RESULT_BACKEND": "redis://redis:6379/2",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DATABASE_URL": "postgresql+asyncpg://reagent:reagent_dev_password@postgres:5432/reagent",
+            "DEBUG": "true",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "production",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "sk-1234567890abcdef1234567890abcdef1234567890abcdef",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "python",
+              "-c",
+              "from reagent.core.celery import celery_app; print('OK')"
+            ],
+            "timeout": "30s",
+            "interval": "1m0s",
+            "retries": 3,
+            "start_period": "45s"
+          },
+          "networks": {
+            "default": null
+          },
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/src",
+              "target": "/app/src",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/logs",
+              "target": "/app/logs",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "frontend": {
+          "build": {
+            "context": "/home/emergence-admin/Desktop/ReAgent/frontend",
+            "dockerfile": "Dockerfile.dev",
+            "target": "development"
+          },
+          "command": null,
+          "depends_on": {
+            "api": {
+              "condition": "service_started",
+              "required": true
+            }
+          },
+          "entrypoint": null,
+          "environment": {
+            "NEXT_PUBLIC_API_URL": "http://localhost:8000",
+            "NODE_ENV": "development"
+          },
+          "networks": {
+            "default": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 3000,
+              "published": "3000",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/frontend/src",
+              "target": "/app/src",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/frontend/public",
+              "target": "/app/public",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/frontend/styles",
+              "target": "/app/styles",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/frontend/components",
+              "target": "/app/components",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/frontend/pages",
+              "target": "/app/pages",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "volume",
+              "target": "/app/node_modules",
+              "volume": {}
+            },
+            {
+              "type": "volume",
+              "target": "/app/.next",
+              "volume": {}
+            }
+          ]
+        },
+        "grafana": {
+          "command": null,
+          "depends_on": {
+            "prometheus": {
+              "condition": "service_started",
+              "required": true
+            }
+          },
+          "entrypoint": null,
+          "environment": {
+            "GF_SECURITY_ADMIN_PASSWORD": "admin",
+            "GF_SECURITY_ADMIN_USER": "admin",
+            "GF_USERS_ALLOW_SIGN_UP": "false"
+          },
+          "image": "grafana/grafana:latest",
+          "networks": {
+            "default": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 3000,
+              "published": "3001",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "volume",
+              "source": "grafana_data",
+              "target": "/var/lib/grafana",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/monitoring/grafana/provisioning",
+              "target": "/etc/grafana/provisioning",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/monitoring/grafana/dashboards",
+              "target": "/var/lib/grafana/dashboards",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "nginx": {
+          "command": null,
+          "container_name": "reagent-nginx-prod",
+          "depends_on": {
+            "api": {
+              "condition": "service_started",
+              "required": true
+            }
+          },
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 0.2,
+                "memory": "134217728"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "wget",
+              "--no-verbose",
+              "--tries=1",
+              "--spider",
+              "http://localhost/health"
+            ],
+            "timeout": "10s",
+            "interval": "30s",
+            "retries": 3
+          },
+          "image": "nginx:alpine",
+          "logging": {
+            "driver": "json-file",
+            "options": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          },
+          "networks": {
+            "reagent-dev": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 80,
+              "published": "80",
+              "protocol": "tcp"
+            },
+            {
+              "mode": "ingress",
+              "target": 443,
+              "published": "443",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/config/nginx/nginx.conf",
+              "target": "/etc/nginx/nginx.conf",
+              "read_only": true,
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/config/nginx/conf.d",
+              "target": "/etc/nginx/conf.d",
+              "read_only": true,
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/data/ssl",
+              "target": "/etc/nginx/ssl",
+              "read_only": true,
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/logs/nginx",
+              "target": "/var/log/nginx",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "postgres": {
+          "command": null,
+          "container_name": "reagent-postgres-dev",
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 1,
+                "memory": "2147483648"
+              },
+              "reservations": {
+                "cpus": 0.5,
+                "memory": "536870912"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DEBUG": "true",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "development",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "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",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_EFFECTIVE_CACHE_SIZE": "1GB",
+            "POSTGRES_MAX_CONNECTIONS": "200",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_SHARED_BUFFERS": "256MB",
+            "POSTGRES_SHARED_PRELOAD_LIBRARIES": "timescaledb,pg_stat_statements",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "TIMESCALEDB_TELEMETRY": "off",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD-SHELL",
+              "pg_isready -U reagent -d reagent"
+            ],
+            "timeout": "10s",
+            "interval": "30s",
+            "retries": 5,
+            "start_period": "30s"
+          },
+          "image": "timescale/timescaledb:latest-pg15",
+          "logging": {
+            "driver": "json-file",
+            "options": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          },
+          "networks": {
+            "reagent-dev": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 5432,
+              "published": "5432",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "volume",
+              "source": "postgres_data",
+              "target": "/var/lib/postgresql/data",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/sql/init",
+              "target": "/docker-entrypoint-initdb.d",
+              "read_only": true,
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/data/backups/postgres",
+              "target": "/backups",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        },
+        "prometheus": {
+          "command": [
+            "--config.file=/etc/prometheus/prometheus.yml",
+            "--storage.tsdb.path=/prometheus",
+            "--web.console.libraries=/etc/prometheus/console_libraries",
+            "--web.console.templates=/etc/prometheus/consoles",
+            "--storage.tsdb.retention.time=200h",
+            "--web.enable-lifecycle"
+          ],
+          "entrypoint": null,
+          "image": "prom/prometheus:latest",
+          "networks": {
+            "default": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 9090,
+              "published": "9090",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/monitoring/prometheus/prometheus.yml",
+              "target": "/etc/prometheus/prometheus.yml",
+              "bind": {
+                "create_host_path": true
+              }
+            },
+            {
+              "type": "volume",
+              "source": "prometheus_data",
+              "target": "/prometheus",
+              "volume": {}
+            }
+          ]
+        },
+        "redis": {
+          "command": [
+            "redis-server",
+            "--appendonly",
+            "yes",
+            "--appendfsync",
+            "everysec",
+            "--save",
+            "900",
+            "1",
+            "--save",
+            "300",
+            "10",
+            "--save",
+            "60",
+            "10000",
+            "--maxmemory",
+            "512mb",
+            "--maxmemory-policy",
+            "allkeys-lru"
+          ],
+          "container_name": "reagent-redis-dev",
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 0.5,
+                "memory": "536870912"
+              },
+              "reservations": {
+                "cpus": 0.1,
+                "memory": "134217728"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DEBUG": "true",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENVIRONMENT": "development",
+            "GRAFANA_PASSWORD": "admin",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_API_KEY": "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",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD",
+              "redis-cli",
+              "ping"
+            ],
+            "timeout": "10s",
+            "interval": "30s",
+            "retries": 5
+          },
+          "image": "redis:7-alpine",
+          "logging": {
+            "driver": "json-file",
+            "options": {
+              "max-file": "2",
+              "max-size": "10m"
+            }
+          },
+          "networks": {
+            "reagent-dev": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 6379,
+              "published": "6379",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "volume",
+              "source": "redis_data",
+              "target": "/data",
+              "volume": {}
+            }
+          ]
+        },
+        "weaviate": {
+          "command": [
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8080",
+            "--scheme",
+            "http"
+          ],
+          "container_name": "reagent-weaviate-dev",
+          "deploy": {
+            "resources": {
+              "limits": {
+                "cpus": 1,
+                "memory": "2147483648"
+              },
+              "reservations": {
+                "cpus": 0.3,
+                "memory": "536870912"
+              }
+            },
+            "placement": {}
+          },
+          "entrypoint": null,
+          "environment": {
+            "ALLOWED_HOSTS": "localhost,127.0.0.1",
+            "API_PORT": "8000",
+            "AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED": "false",
+            "AUTHENTICATION_APIKEY_ALLOWED_KEYS": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "AUTHENTICATION_APIKEY_ENABLED": "true",
+            "AUTHENTICATION_OIDC_ENABLED": "false",
+            "CLUSTER_HOSTNAME": "weaviate-dev-node1",
+            "CORELOGIC_API_KEY": "your-corelogic-api-key-here",
+            "CORS_ORIGINS": "http://localhost:3000",
+            "DEBUG": "true",
+            "DEFAULT_VECTORIZER_MODULE": "text2vec-openai",
+            "DOMAIN_API_KEY": "your-domain-api-key-here",
+            "ENABLE_MODULES": "text2vec-openai,generative-openai",
+            "ENVIRONMENT": "development",
+            "GRAFANA_PASSWORD": "admin",
+            "LIMIT_RESOURCES": "true",
+            "LOG_LEVEL": "INFO",
+            "NSW_LPI_API_KEY": "your-nsw-lpi-api-key-here",
+            "OPENAI_APIKEY": "sk-1234567890abcdef1234567890abcdef1234567890abcdef",
+            "OPENAI_API_KEY": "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",
+            "PERSISTENCE_DATA_PATH": "/var/lib/weaviate",
+            "POSTGRES_DB": "reagent",
+            "POSTGRES_PASSWORD": "reagent_dev_password",
+            "POSTGRES_USER": "reagent",
+            "QUERY_DEFAULTS_LIMIT": "50",
+            "QUERY_MAXIMUM_RESULTS": "10000",
+            "REA_API_KEY": "your-rea-api-key-here",
+            "REDIS_PASSWORD": "j8iC7IT3J_VXFEUT53YUgQ",
+            "REDIS_URL": "redis://redis:6379/0",
+            "SECRET_KEY": "reagent-sydney-secret-key-change-in-production",
+            "SENTRY_DSN": "",
+            "WEAVIATE_API_KEY": "reagent-y4l6P423cI7Mf7KOVFWnO1_iyzwy12vhX-XQtoUXHdk",
+            "WEAVIATE_URL": "http://weaviate:8080"
+          },
+          "healthcheck": {
+            "test": [
+              "CMD-SHELL",
+              "wget -qO- http://localhost:8080/v1/.well-known/ready || exit 1"
+            ],
+            "timeout": "15s",
+            "interval": "30s",
+            "retries": 5,
+            "start_period": "1m0s"
+          },
+          "image": "semitechnologies/weaviate:1.21.2",
+          "logging": {
+            "driver": "json-file",
+            "options": {
+              "max-file": "2",
+              "max-size": "10m"
+            }
+          },
+          "networks": {
+            "reagent-dev": null
+          },
+          "ports": [
+            {
+              "mode": "ingress",
+              "target": 8080,
+              "published": "8080",
+              "protocol": "tcp"
+            }
+          ],
+          "restart": "unless-stopped",
+          "volumes": [
+            {
+              "type": "volume",
+              "source": "weaviate_data",
+              "target": "/var/lib/weaviate",
+              "volume": {}
+            },
+            {
+              "type": "bind",
+              "source": "/home/emergence-admin/Desktop/ReAgent/data/backups/weaviate",
+              "target": "/var/lib/weaviate/backups",
+              "bind": {
+                "create_host_path": true
+              }
+            }
+          ]
+        }
+      },
+      "volumes": {
+        "celery_beat_schedule": {
+          "name": "reagent-celery-beat-dev-schedule",
+          "driver": "local"
+        },
+        "grafana_data": {
+          "name": "reagent-grafana-dev-data",
+          "driver": "local"
+        },
+        "postgres_data": {
+          "name": "reagent-postgres-dev-data",
+          "driver": "local"
+        },
+        "prometheus_data": {
+          "name": "reagent-prometheus-dev-data",
+          "driver": "local"
+        },
+        "redis_data": {
+          "name": "reagent-redis-dev-data",
+          "driver": "local"
+        },
+        "weaviate_data": {
+          "name": "reagent-weaviate-dev-data",
+          "driver": "local"
+        }
+      }
+    }
+  },
+  "recommendations": [
+    "\ud83d\udc33 DOCKER: Add 'env_file: .env' to all services in docker-compose.yml",
+    "\ud83d\udd10 SECURITY: Use Docker secrets for production deployment",
+    "\ud83d\udcca MONITORING: Implement environment variable validation in startup scripts"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "byterover-mcp": {
+      "type": "stdio",
+      "command": "byterover-mcp",
+      "args": ["--workspace", "pk-br-7bfcb0b0-7284-43e0-93eb-1a95940c0f6c"],
+      "env": {
+        "BYTEROVER_WORKSPACE_KEY": "pk-br-7bfcb0b0-7284-43e0-93eb-1a95940c0f6c",
+        "BYTEROVER_API_URL": "https://mcp.byterover.dev",
+        "MCP_SERVER_MODE": "production",
+        "AGENT_ROLE": "claude",
+        "PROJECT_NAME": "ReAgent Sydney"
+      },
+      "description": "ByteRover MCP server for ReAgent Sydney multi-agent memory coordination"
+    },
+    "filesystem": {
+      "type": "stdio", 
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/emergence-admin/Desktop/ReAgent"],
+      "env": {},
+      "description": "Local filesystem access for ReAgent project"
+    }
+  },
+  "reagent_memory_integration": {
+    "status": "restored",
+    "workspace_key": "pk-br-7bfcb0b0-7284-43e0-93eb-1a95940c0f6c",
+    "integration_features": [
+      "cross_agent_memory_coordination",
+      "automatic_memory_capture",
+      "agent_handoff_management", 
+      "architectural_decision_tracking",
+      "bug_fix_memory",
+      "api_integration_status",
+      "development_progress_tracking"
+    ],
+    "components_implemented": [
+      "ByteRoverMemoryClient",
+      "MemoryHooks", 
+      "AgentMemoryCoordinator",
+      "FastAPI memory endpoints",
+      "Agent orchestrator integration",
+      "Memory schemas and models"
+    ],
+    "agent_roles": {
+      "claude": "Frontline Hands-On Developer",
+      "cascade": "Senior Overseeing Developer",
+      "gemini": "Senior Debugging & Optimization Engineer"
+    },
+    "memory_collections": [
+      "architecture",
+      "bugs_and_fixes",
+      "api_integration", 
+      "development_progress",
+      "agent_coordination"
+    ]
+  }
+}
