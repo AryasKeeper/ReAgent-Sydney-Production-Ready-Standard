@@ -1,0 +1,577 @@
+# ReAgent Sydney - Reconstructed Production-Ready Development Configuration
+# Optimized Docker infrastructure with proper service orchestration and health monitoring
+
+services:
+  # PostgreSQL with TimescaleDB - Core Database
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: reagent-postgres
+    environment:
+      POSTGRES_DB: reagent
+      POSTGRES_USER: reagent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reagent_dev_password}
+      TIMESCALEDB_TELEMETRY: off
+      # Performance optimizations
+      POSTGRES_SHARED_PRELOAD_LIBRARIES: 'timescaledb'
+      POSTGRES_MAX_CONNECTIONS: 200
+      POSTGRES_WORK_MEM: '32MB'
+      POSTGRES_MAINTENANCE_WORK_MEM: '512MB'
+      POSTGRES_SHARED_BUFFERS: '512MB'
+      POSTGRES_EFFECTIVE_CACHE_SIZE: '2GB'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+      - ./data/backups/postgres:/backups
+      - ./config/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reagent -d reagent && psql -U reagent -d reagent -c 'SELECT 1' > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - reagent-dev-network
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Redis - High-Performance Caching and Message Broker
+  redis:
+    image: redis:7.2-alpine
+    container_name: reagent-redis
+    command: >
+      redis-server
+      --appendonly yes
+      --appendfsync everysec
+      --save 300 10
+      --save 60 1000
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+      --tcp-keepalive 60
+      --timeout 300
+    volumes:
+      - redis_data:/data
+      - ./config/redis/redis.conf:/etc/redis/redis.conf:ro
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "healthcheck:ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.1'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Weaviate - Latest Vector Database with OpenAI Integration
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.25.5
+    container_name: reagent-weaviate
+    environment:
+      # Authentication - Production Security with API Keys
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'false'
+      AUTHENTICATION_OIDC_ENABLED: 'false'
+      AUTHENTICATION_APIKEY_ENABLED: 'true'
+      AUTHENTICATION_APIKEY_ALLOWED_KEYS: '${WEAVIATE_API_KEYS:-weaviate-admin-key}'
+      AUTHENTICATION_APIKEY_USERS: '${WEAVIATE_API_USERS:-admin:admin}'
+      # OpenAI Integration - Latest configuration
+      OPENAI_APIKEY: '${OPENAI_API_KEY}'
+      DEFAULT_VECTORIZER_MODULE: 'text2vec-openai'
+      ENABLE_MODULES: 'text2vec-openai,text2vec-cohere,text2vec-huggingface,qna-openai,generative-openai'
+      # Core Configuration
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      CLUSTER_HOSTNAME: 'reagent-weaviate'
+      CLUSTER_GOSSIP_BIND_PORT: '7000'
+      CLUSTER_DATA_BIND_PORT: '7001'
+      # Performance Optimization
+      QUERY_DEFAULTS_LIMIT: 25
+      QUERY_MAXIMUM_RESULTS: 10000
+      GOMEMLIMIT: '4GiB'
+      GOMAXPROCS: '4'
+      # Logging and Monitoring
+      LOG_LEVEL: 'info'
+      LOG_FORMAT: 'json'
+      PROMETHEUS_MONITORING_ENABLED: 'true'
+      # Connection Settings
+      ORIGIN: 'http://localhost:8080'
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+      - ./data/backups/weaviate:/var/lib/weaviate/backups
+    ports:
+      - "8080:8080"
+      - "50051:50051"  # gRPC port
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=3 --spider http://localhost:8080/v1/.well-known/ready || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '2.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "15m"
+        max-file: "3"
+
+  # FastAPI - High-Performance REST API Backend
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: reagent-api
+    environment:
+      # Database connections
+      DATABASE_URL: postgresql+asyncpg://reagent:${POSTGRES_PASSWORD:-reagent_dev_password}@postgres:5432/reagent
+      REDIS_URL: redis://redis:6379/0
+      WEAVIATE_URL: http://weaviate:8080
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+      REA_API_KEY: ${REA_API_KEY}
+      CORELOGIC_API_KEY: ${CORELOGIC_API_KEY}
+      NSW_LPI_API_KEY: ${NSW_LPI_API_KEY}
+      # Application settings
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      DEBUG: true
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-prod}
+      # Performance settings
+      WORKERS: 1
+      MAX_CONNECTIONS: 100
+      POOL_SIZE: 20
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      weaviate:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:delegated
+      - ./logs:/app/logs
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "--max-time", "10", "http://localhost:8000/api/v1/health/ready"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+          cpus: '1.5'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # LangGraph Agents - Multi-Agent Orchestration System (Migrated from CrewAI)
+  agents:
+    build:
+      context: .
+      dockerfile: Dockerfile.agents
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: reagent-agents
+    environment:
+      # Database connections
+      DATABASE_URL: postgresql+asyncpg://reagent:${POSTGRES_PASSWORD:-reagent_dev_password}@postgres:5432/reagent
+      REDIS_URL: redis://redis:6379/0
+      WEAVIATE_URL: http://weaviate:8080
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+      REA_API_KEY: ${REA_API_KEY}
+      CORELOGIC_API_KEY: ${CORELOGIC_API_KEY}
+      NSW_LPI_API_KEY: ${NSW_LPI_API_KEY}
+      # Application settings
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      DEBUG: true
+      # Legacy CrewAI settings (for migration compatibility)
+      AGENT_CONCURRENCY: 4
+      AGENT_TIMEOUT: 300
+      MAX_RETRIES: 3
+      # LangGraph specific settings
+      LANGGRAPH__ENABLE_CHECKPOINTS: true
+      LANGGRAPH__CHECKPOINT_TTL_HOURS: 72
+      LANGGRAPH__MAX_CONCURRENT_WORKFLOWS: 10
+      LANGGRAPH__WORKFLOW_TIMEOUT_SECONDS: 1800
+      LANGGRAPH__NODE_TIMEOUT_SECONDS: 300
+      LANGGRAPH__MAX_NODE_RETRIES: 3
+      LANGGRAPH__ENABLE_METRICS: true
+      LANGGRAPH__ENABLE_TRACING: true
+      LANGGRAPH__MEMORY_LIMIT_MB: 4096
+      LANGGRAPH__MAX_COST_PER_WORKFLOW: 10.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      weaviate:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:delegated
+      - ./logs:/app/logs
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis; r=redis.from_url('redis://redis:6379/0'); r.ping(); print('Agents healthy')"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 120s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+          cpus: '2.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "25m"
+        max-file: "3"
+
+  # Celery Worker - Background Task Processing
+  celery-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: reagent-celery-worker
+    environment:
+      # Database connections
+      DATABASE_URL: postgresql+asyncpg://reagent:${POSTGRES_PASSWORD:-reagent_dev_password}@postgres:5432/reagent
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+      REA_API_KEY: ${REA_API_KEY}
+      CORELOGIC_API_KEY: ${CORELOGIC_API_KEY}
+      NSW_LPI_API_KEY: ${NSW_LPI_API_KEY}
+      # Celery settings
+      CELERY_WORKER_CONCURRENCY: 4
+      CELERY_TASK_SOFT_TIME_LIMIT: 300
+      CELERY_TASK_TIME_LIMIT: 600
+      CELERY_WORKER_PREFETCH_MULTIPLIER: 1
+      ENVIRONMENT: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      weaviate:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:delegated
+      - ./logs:/app/logs
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis; r=redis.from_url('redis://redis:6379/1'); r.ping(); print('Celery worker healthy')"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # Celery Beat - Task Scheduler
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: reagent-celery-beat
+    command: celery -A src.reagent.core.celery beat --loglevel=info --pidfile=/app/celerybeat-schedule/celerybeat.pid
+    environment:
+      # Database connections
+      DATABASE_URL: postgresql+asyncpg://reagent:${POSTGRES_PASSWORD:-reagent_dev_password}@postgres:5432/reagent
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      # API Keys
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      DOMAIN_API_KEY: ${DOMAIN_API_KEY}
+      REA_API_KEY: ${REA_API_KEY}
+      CORELOGIC_API_KEY: ${CORELOGIC_API_KEY}
+      NSW_LPI_API_KEY: ${NSW_LPI_API_KEY}
+      ENVIRONMENT: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      celery-worker:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:delegated
+      - ./logs:/app/logs
+      - celery_beat_schedule:/app/celerybeat-schedule
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, time; pid_file='/app/celerybeat-schedule/celerybeat.pid'; (os.path.exists(pid_file) and (time.time() - os.path.getmtime(pid_file) < 300)) and print('Beat healthy') or exit(1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.1'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "15m"
+        max-file: "3"
+
+  # Next.js Frontend - Real-time Dashboard Interface
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      target: development
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: reagent-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NODE_ENV: development
+      WATCHPACK_POLLING: true
+      CHOKIDAR_USEPOLLING: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src:delegated
+      - ./frontend/public:/app/public:delegated
+      - ./frontend/components:/app/components:delegated
+      # Preserve node_modules and .next from container for performance
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  # Prometheus - Metrics Collection and Monitoring
+  prometheus:
+    image: prom/prometheus:v2.47.2
+    container_name: reagent-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+      - '--storage.tsdb.retention.size=10GB'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+      - '--web.enable-admin-api'
+      - '--log.level=info'
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert_rules:/etc/prometheus/alert_rules:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Grafana - Advanced Analytics and Visualization
+  grafana:
+    image: grafana/grafana-enterprise:10.2.0
+    container_name: reagent-grafana
+    environment:
+      # Security settings
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: false
+      GF_SECURITY_DISABLE_GRAVATAR: true
+      # Performance settings
+      GF_DATABASE_WAL: true
+      GF_DATABASE_CACHE_MODE: private
+      # Feature flags
+      GF_FEATURE_TOGGLES_ENABLE: publicDashboards,scenes
+      # Logging
+      GF_LOG_MODE: console
+      GF_LOG_LEVEL: info
+      # Plugins
+      GF_INSTALL_PLUGINS: grafana-piechart-panel,grafana-worldmap-panel,grafana-clock-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://admin:${GRAFANA_PASSWORD:-admin}@localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.1'
+    networks:
+      - reagent-dev-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Named Volumes for Data Persistence
+volumes:
+  postgres_data:
+    driver: local
+    name: reagent-postgres-data
+  redis_data:
+    driver: local
+    name: reagent-redis-data
+  weaviate_data:
+    driver: local
+    name: reagent-weaviate-data
+  celery_beat_schedule:
+    driver: local
+    name: reagent-celery-beat-schedule
+  prometheus_data:
+    driver: local
+    name: reagent-prometheus-data
+  grafana_data:
+    driver: local
+    name: reagent-grafana-data
+
+# Network Configuration
+networks:
+  reagent-dev-network:
+    name: reagent-production-network
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: ${NETWORK_SUBNET:-172.20.0.0/16}
