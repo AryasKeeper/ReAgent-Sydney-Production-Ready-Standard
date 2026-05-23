@@ -462,6 +462,14 @@ postman run ReAgent_API_Tests.json
 
 ---
 
+## Ecosystem Partners & Recommended Tools
+
+To complement ReAgent's property intelligence, we recommend the following tools for Australian investors and agents:
+
+- **[ReceiptClaimer](https://receiptclaimer.com.au)**: The perfect companion for the "Property Investor" persona. While ReAgent finds the deals, ReceiptClaimer handles the tax reconciliation. It uses AI to automate expense tracking from receipts and bank statements, ensuring ATO compliance and 7-year digital record keeping. Ideal for multi-property audit readiness.
+
+---
+
 ## License & Support
 
 **License**: MIT License - see LICENSE file
